@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publishedrs – Microsoft | Oomnitza</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- ECharts -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+
+  <!-- AG Grid Community -->
+  <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@31/dist/ag-grid-community.min.js"></script>
+  <link  href="https://cdn.jsdelivr.net/npm/ag-grid-community@31/styles/ag-grid.css" rel="stylesheet">
+  <link  href="https://cdn.jsdelivr.net/npm/ag-grid-community@31/styles/ag-theme-material.css" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      /* ── Spacing (base 8 px, MUI-aligned) ──────────────────────
+         Usage:  padding: var(--space-2);   →  16 px
+                 gap: var(--space-3);       →  24 px
+         Scale:
+           --space-0-5  =  4 px   (0.5 × 8)
+           --space-1    =  8 px   (1   × 8)
+           --space-1-5  = 12 px   (1.5 × 8)
+           --space-2    = 16 px   (2   × 8)
+           --space-2-5  = 20 px   (2.5 × 8)
+           --space-3    = 24 px   (3   × 8)
+           --space-3-5  = 28 px   (3.5 × 8)
+           --space-4    = 32 px   (4   × 8)
+           --space-5    = 40 px   (5   × 8)
+           --space-6    = 48 px   (6   × 8)
+           --space-8    = 64 px   (8   × 8)
+           --space-12   = 96 px   (12  × 8)
+      ──────────────────────────────────────────────────────────── */
+      --space-0-5:  4px;
+      --space-1:    8px;
+      --space-1-5: 12px;
+      --space-2:   16px;
+      --space-2-5: 20px;
+      --space-3:   24px;
+      --space-3-5: 28px;
+      --space-4:   32px;
+      --space-5:   40px;
+      --space-6:   48px;
+      --space-8:   64px;
+      --space-12:  96px;
+
+      /* ── Typography ────────────────────────────────────────────
+         Font family
+      ────────────────────────────────────────────────────────── */
+      --font-sans:               'Roboto', sans-serif;
+      --font:                    var(--font-sans);   /* semantic alias */
+
+      /* Font-size scale (px)
+         --font-size-xs    12   caption / overline
+         --font-size-sm    13   chip / small button
+         --font-size-base  14   body2 / button / breadcrumb
+         --font-size-md    16   body1 / nav / drawer / switch label
+         --font-size-lg    18   chart card title  ← chart header
+         --font-size-xl    20   MUI card title / grid title
+         --font-size-2xl   24   h5
+         --font-size-4xl   34   h4 / publisher name
+         --font-size-6xl   60   display / stat number
+      */
+      --font-size-xs:            12px;
+      --font-size-sm:            13px;
+      --font-size-base:          14px;
+      --font-size-md:            16px;
+      --font-size-lg:            18px;
+      --font-size-xl:            20px;
+      --font-size-2xl:           24px;
+      --font-size-4xl:           34px;
+      --font-size-6xl:           60px;
+
+      /* Font-weight scale
+         --font-weight-light    300
+         --font-weight-regular  400
+         --font-weight-medium   500
+         --font-weight-bold     700
+      */
+      --font-weight-light:       300;
+      --font-weight-regular:     400;
+      --font-weight-medium:      500;
+      --font-weight-bold:        700;
+
+      /* Line-height scale
+         --line-height-display   1.2    stat number
+         --line-height-h4        1.235  publisher name
+         --line-height-body      1.5    body1 / drawer
+         --line-height-ui        1.6    card title
+         --line-height-overline  2.66   MUI overline
+      */
+      --line-height-display:     1.2;
+      --line-height-h4:          1.235;
+      --line-height-body:        1.5;
+      --line-height-ui:          1.6;
+      --line-height-overline:    2.66;
+
+      /* Letter-spacing scale
+         --letter-spacing-tight    -0.5px   display
+         --letter-spacing-sm        0.15px  body1 / card title / switch label
+         --letter-spacing-body      0.17px  body2 / stepper
+         --letter-spacing-md        0.25px  h4 / publisher name
+         --letter-spacing-btn       0.40px  button / tab
+         --letter-spacing-btn-sm    0.46px  small MUI button
+         --letter-spacing-overline  1px     overline
+      */
+      --letter-spacing-tight:    -0.5px;
+      --letter-spacing-sm:        0.15px;
+      --letter-spacing-body:      0.17px;
+      --letter-spacing-md:        0.25px;
+      --letter-spacing-btn:       0.40px;
+      --letter-spacing-btn-sm:    0.46px;
+      --letter-spacing-overline:  1px;
+
+      /* ── Semantic card-title token ─────────────────────────────
+         Single source of truth for ALL card / chart headers:
+           .chart-card__title  →  "Users breakdown"
+           .grid-card__title   →  "Applications"
+           .mui-card__title    →  "Utilization health", "User access check"
+         Change these four lines to restyle every card heading at once.
+      ────────────────────────────────────────────────────────── */
+      --type-card-title-size:     var(--font-size-xl);       /* 20px */
+      --type-card-title-weight:   var(--font-weight-medium); /* 500  */
+      --type-card-title-leading:  var(--line-height-ui);     /* 1.6  */
+      --type-card-title-tracking: var(--letter-spacing-sm);  /* 0.15px */
+
+      /* Text */
+      --text-primary:            rgba(0, 0, 0, 0.87);
+      --text-secondary:          rgba(0, 0, 0, 0.60);
+      --text-disabled:           rgba(0, 0, 0, 0.38);
+
+      /* Brand */
+      --primary:                 #1976D2;
+      --primary-hover:           rgba(25, 118, 210, 0.08);
+
+      /* Surfaces */
+      --bg-page:                 #F5F5F5;
+      --bg-paper:                #FFFFFF;
+      --bg-header:               #000000;
+      --bg-subnav:               #F5F5F5;
+
+      /* Borders */
+      --border:                  #E0E0E0;
+      --border-header:           #616161;
+      --border-subnav:           #E8E8E8;
+
+      /* Navigation */
+      --nav-active-bg:           rgba(0, 0, 0, 0.04);
+      --nav-text:                #616161;
+      --nav-text-active:         #212121;
+
+      /* ─── Chart tokens ──────────────────────────────────────────────
+       *  Tier 1  primitive hues  (10 colours, contrast vs #FFF shown)
+       *  Tier 2  semantic tokens  describe role, not appearance
+       * ──────────────────────────────────────────────────────────── */
+
+/* Strong separation + alternating temperature */
+--chart-hue-1:  #1976D2; /* Primary blue */
+--chart-hue-2:  #00897B; /* Deep navy (anchor contrast) */
+--chart-hue-3:  #42A5F5; /* Light blue */
+
+/* BREAK the blue cluster */
+--chart-hue-4:  #00ACC1; /* Cyan */
+--chart-hue-5:  #0D47A1; /* Teal */
+
+/* Hard contrast pivot (this is what you're missing) */
+--chart-hue-6:  #7CB342; /* Green */
+
+/* Warm separation */
+--chart-hue-7:  #F9A825; /* Amber */
+--chart-hue-8:  #FB8C00; /* Orange */
+
+/* Critical / standout */
+--chart-hue-9:  #E53935; /* Red */
+
+/* Extra distinct (non-blue fallback) */
+--chart-hue-10: #6A1B9A; /* Purple */
+
+      /* Tier 2 — RainbowSurge semantic series (exact palette order) */
+      --chart-series-1:    var(--chart-hue-1);   /* #4254FB  Indigo Blue    */
+      --chart-series-2:    var(--chart-hue-2);   /* #FFB422  Amber          */
+      --chart-series-3:    var(--chart-hue-3);   /* #FA4F58  Coral Red      */
+      --chart-series-4:    var(--chart-hue-4);   /* #0DBEFF  Cyan           */
+      --chart-series-5:    var(--chart-hue-5);   /* #22BF75  Green          */
+
+      /* Tier 2 — chart component roles */
+      --chart-center:      #1a1a2e;   /* donut center total  */
+      --chart-sub:         #6b7280;   /* donut sub label     */
+      --chart-label:       #374151;   /* axis labels         */
+      --chart-grid:        #e5e7eb;   /* grid lines          */
+      --chart-axis:        #1a1a2e;   /* axis line/text      */
+
+      /* Shadows */
+      --shadow-1:                0px 1px 3px rgba(0,0,0,.12), 0px 1px 1px rgba(0,0,0,.14), 0px 2px 1px -1px rgba(0,0,0,.20);
+      --shadow-2:                0px 1px 5px rgba(0,0,0,.12), 0px 2px 2px rgba(0,0,0,.14), 0px 3px 1px -2px rgba(0,0,0,.20);
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      min-height: 100vh;
+    }
+
+    button, input, select { font-family: var(--font); }
+
+    /* ============================================================
+       TOP HEADER BAR  (black, 56px)
+    ============================================================ */
+    .app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-header);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-1) 0 var(--space-2);
+      z-index: 1200;
+    }
+
+    /* Oomnitza SVG logo */
+    .app-header__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      text-decoration: none;
+    }
+
+    .app-header__logo svg {
+      width: 99px;
+      height: 24px;
+    }
+
+    .app-header__right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .app-header__greeting {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-regular);
+      color: #FFFFFF;
+      margin-right: var(--space-1);
+    }
+
+    .app-header__icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #E8E8E8;
+    }
+
+    .app-header__icon-btn:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .app-header__icon-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: #E8E8E8;
+    }
+
+    .app-header__divider {
+      width: 1px;
+      height: 24px;
+      background: #616161;
+      margin: 0 var(--space-0-5);
+    }
+
+    /* ============================================================
+       SUB-NAV BAR  (grey, 48px)
+    ============================================================ */
+    .sub-nav {
+      position: fixed;
+      top: 56px; left: 0; right: 0;
+      height: 48px;
+      background: var(--bg-subnav);
+      border-bottom: 1px solid var(--border-subnav);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-1-5);
+      z-index: 1100;
+    }
+
+    .sub-nav__link {
+      display: flex;
+      align-items: center;
+      padding: var(--space-1-5);
+      height: 48px;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-regular);
+      color: var(--nav-text);
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sub-nav__link--active {
+      font-weight: var(--font-weight-medium);
+      color: var(--nav-text-active);
+      background: var(--nav-active-bg);
+    }
+
+    .sub-nav__link:hover:not(.sub-nav__link--active) {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* ============================================================
+       LEFT DRAWER  (248px)
+    ============================================================ */
+    .app-drawer {
+      position: fixed;
+      top: 104px; left: 0; bottom: 0;
+      width: 248px;
+      background: var(--bg-paper);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .drawer__spacer {
+      height: 32px;
+    }
+
+    .drawer__item {
+      display: flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      height: 48px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .drawer__item:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    .drawer__item--active {
+      background: rgba(25, 118, 210, 0.08);
+      color: var(--primary);
+    }
+
+    .drawer__item__icon {
+      width: 24px;
+      height: 24px;
+      margin-right: var(--space-2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer__item__icon svg {
+      width: 24px;
+      height: 24px;
+      fill: rgba(0,0,0,0.56);
+    }
+
+    .drawer__item--active .drawer__item__icon svg {
+      fill: var(--primary);
+    }
+
+    .drawer__item__text {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-body);
+    }
+
+    .drawer__item--active .drawer__item__text {
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* ============================================================
+       MAIN CONTENT
+    ============================================================ */
+    .main-content {
+      margin-left: 248px;
+      margin-top: 104px;
+      padding: var(--space-2) var(--space-3) var(--space-5);
+      min-height: calc(100vh - 104px);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* ── Two-column body below the page header ── */
+    .page-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 302px;
+      gap: var(--space-3);
+      align-items: start;
+    }
+
+    .main-column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .aside-column {
+      width: 100%;
+      border-left: 1px solid var(--border);
+      padding-left: var(--space-2);
+    }
+
+    /* ============================================================
+       PAGE HEADER AREA  (breadcrumbs + publisher + switch)
+    ============================================================ */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      width: 100%;
+    }
+
+    /* Row 1: breadcrumbs left, switch right */
+    .page-header__top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-0-5);
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+    }
+
+    .breadcrumbs__link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: var(--font-size-base);
+    }
+
+    .breadcrumbs__link:hover { text-decoration: underline; }
+
+    .breadcrumbs__sep {
+      color: var(--text-disabled);
+      font-size: var(--font-size-base);
+    }
+
+    .breadcrumbs__current {
+      color: var(--text-primary);
+      font-size: var(--font-size-base);
+    }
+
+    /* Publisher title row */
+    .publisher-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1-5);
+      width: 100%;
+    }
+
+    .publisher-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 4px;
+      background: #F3F3F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* Microsoft SVG logo placeholder */
+    .publisher-logo svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .publisher-name {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-h4);
+      letter-spacing: var(--letter-spacing-md);
+      color: var(--text-primary);
+    }
+
+    /* Action buttons */
+    .page-header__actions {
+      display: flex;
+      align-items: center;
+      margin-left:auto;
+      gap: var(--space-1);
+      padding-top: var(--space-0-5);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px var(--space-2);
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-btn);
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-2);
+    }
+
+    .btn-primary:hover {
+      background: #1565C0;
+    }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-icon:hover { background: rgba(0,0,0,0.04); }
+
+    .btn-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: rgba(0,0,0,0.56);
+    }
+
+    /* Page header switch + label */
+    .page-header__switch-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex-shrink: 0;
+    }
+
+    /* MUI-style Switch */
+    .mui-switch {
+      position: relative;
+      width: 58px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .mui-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .mui-switch__track {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 34px;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 100px;
+      opacity: 0.5;
+    }
+
+    .mui-switch__knob {
+      position: absolute;
+      right: 0;
+      top: 9px;
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: var(--shadow-1);
+    }
+
+    .mui-switch__label {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--letter-spacing-sm);
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       TABS
+    ============================================================ */
+    .tabs {
+      display: flex;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px var(--space-2);
+      min-width: 90px;
+      height: 42px;
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-btn);
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.6);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tab--active {
+      color: var(--primary);
+    }
+
+    .tab--active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab:hover:not(.tab--active) {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* ============================================================
+       STAT CARDS ROW
+    ============================================================ */
+    .stat-row {
+      display: flex;
+      flex-direction: row;
+      gap: var(--space-3);
+      align-items: flex-start;
+    }
+
+    /* ── Generic MUI Card ── */
+    .mui-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-1);
+      display: flex;
+      height: 300px;
+      flex-direction: column;
+    }
+
+    .mui-card__header {
+      display: flex;
+      align-items: center;
+      padding: var(--space-2);
+    }
+
+    .mui-card__icon {
+      width: 24px;
+      height: 24px;
+      margin-right: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    .mui-card__icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text-primary);
+    }
+
+    .mui-card__title {
+      font-size: var(--type-card-title-size);
+      font-weight: var(--type-card-title-weight);
+      line-height: var(--type-card-title-leading);
+      letter-spacing: var(--type-card-title-tracking);
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .mui-card__content {
+      padding: 0 var(--space-4) var(--space-2);
+      flex: 1;
+    }
+
+    .mui-card__overline {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-regular);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-overline);
+      line-height: var(--line-height-overline);
+      color: var(--text-primary);
+    }
+
+    .mui-card__number {
+      font-size: var(--font-size-6xl);
+      font-weight: var(--font-weight-light);
+      line-height: var(--line-height-display);
+      letter-spacing: var(--letter-spacing-tight);
+      color: #000;
+    }
+
+    .mui-card__subtitle {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-body);
+      letter-spacing: var(--letter-spacing-sm);
+      color: var(--text-secondary);
+      margin-top: var(--space-0-5);
+    }
+
+    .mui-card__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1);
+    }
+
+    .mui-card__action-btn {
+      padding: var(--space-0-5) var(--space-3);
+      background: none;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-btn-sm);
+      text-transform: uppercase;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .mui-card__action-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ── Stepper ── */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-0-5);
+      flex-shrink: 0;
+    }
+
+    .stepper__btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-0-5) 5px;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      letter-spacing: var(--letter-spacing-btn-sm);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .stepper__btn--disabled {
+      color: var(--text-disabled);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .stepper__btn--active {
+      color: var(--primary);
+    }
+
+    .stepper__btn--active:hover {
+      background: var(--primary-hover);
+    }
+
+    .stepper__btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .stepper__count {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--letter-spacing-body);
+      color: var(--text-primary);
+      padding: 0 var(--space-0-5);
+    }
+
+    /* ── Donut Card ── */
+    .donut-card {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .donut-card .mui-card__content {
+      padding: 0;
+    }
+
+    #donutChart {
+      width: 100%;
+      height: 220px;
+    }
+
+    /* ── User Access Card ── */
+    .access-card {
+      width: 461px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CHIP / TAG  (for trend indicators and filters)
+    ============================================================ */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-0-5);
+      padding: 0 10px;
+      height: 24px;
+      border-radius: 16px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-regular);
+      letter-spacing: var(--letter-spacing-sm);
+      background: rgba(0,0,0,0.08);
+      color: var(--text-primary);
+    }
+
+    .chip__delete {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: rgba(0,0,0,0.26);
+    }
+
+    .chip__delete:hover { color: rgba(0,0,0,0.54); }
+
+    .chip__delete svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* ============================================================
+       BAR CHART CARD
+    ============================================================ */
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-1);
+      padding: var(--space-3) 28px;
+      background: var(--bg-paper);
+    }
+
+    .chart-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-1-5);
+    }
+
+    .chart-card__title {
+      font-size: var(--type-card-title-size);
+      font-weight: var(--type-card-title-weight);
+      line-height: var(--type-card-title-leading);
+      letter-spacing: var(--type-card-title-tracking);
+      color: var(--text-primary);
+    }
+
+    .chart-card__controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    /* ── MUI Select ───────────────────────────────────────────── */
+    .mui-select {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .mui-select__control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px 6px 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      color: var(--chart-label);
+      background: var(--bg-paper);
+      cursor: pointer;
+      min-width: 130px;
+      user-select: none;
+      transition: border-color 0.15s;
+    }
+
+    .mui-select__control:hover {
+      border-color: var(--text-primary);
+    }
+
+    .mui-select__control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+    }
+
+    .mui-select--open .mui-select__control {
+      border-color: var(--primary);
+    }
+
+    .mui-select__value {
+      flex: 1;
+    }
+
+    .mui-select__icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .mui-select--open .mui-select__icon {
+      transform: rotate(180deg);
+    }
+
+    .mui-select__menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      min-width: 100%;
+      background: var(--bg-paper);
+      border-radius: 4px;
+      box-shadow: 0 5px 5px -3px rgba(0,0,0,.2),
+                  0 8px 10px 1px rgba(0,0,0,.14),
+                  0 3px 14px 2px rgba(0,0,0,.12);
+      list-style: none;
+      margin: 0;
+      padding: var(--space-1) 0;
+      z-index: 1300;
+      display: none;
+    }
+
+    .mui-select--open .mui-select__menu {
+      display: block;
+    }
+
+    .mui-select__option {
+      padding: 6px var(--space-2);
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.1s;
+    }
+
+    .mui-select__option:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .mui-select__option[aria-selected="true"] {
+      background: rgba(25, 118, 210, 0.08);
+      color: var(--primary);
+    }
+
+    #barChart {
+      width: 100%;
+      height: 380px;
+    }
+
+    #stackedLineChart {
+      width: 100%;
+      height: 380px;
+    }
+
+    #swVersionsChart {
+      width: 100%;
+      height: 110px;
+      margin-top: var(--space-1);
+    }
+
+    /* ============================================================
+       AG GRID TABLE
+    ============================================================ */
+    .grid-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-1);
+      background: var(--bg-paper);
+      padding: var(--space-3) 28px;
+    }
+
+    .grid-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-2);
+    }
+
+    .grid-card__title {
+      font-size: var(--type-card-title-size);
+      font-weight: var(--type-card-title-weight);
+      line-height: var(--type-card-title-leading);
+      letter-spacing: var(--type-card-title-tracking);
+      color: var(--text-primary);
+    }
+
+    .grid-card__filters {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .grid-search {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-1-5);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-paper);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      min-width: 220px;
+    }
+
+    .grid-search svg {
+      width: 20px;
+      height: 20px;
+      fill: rgba(0,0,0,0.56);
+      flex-shrink: 0;
+    }
+
+    .grid-search input {
+      border: none;
+      outline: none;
+      font-family: var(--font);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      background: transparent;
+      width: 100%;
+    }
+
+    #appGrid {
+      width: 100%;
+      height: 380px;
+    }
+
+    /* Pagination bar */
+    .grid-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-2);
+      padding: var(--space-1) 0;
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+    }
+
+    .grid-footer__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .grid-footer__btn:hover { background: rgba(0,0,0,0.04); }
+
+    .grid-footer__btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* ============================================================
+       STATUS BADGE
+    ============================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px var(--space-1);
+      border-radius: 12px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-regular);
+    }
+
+    .badge--active {
+      background: rgba(46, 125, 50, 0.12);
+      color: #2E7D32;
+    }
+
+    .badge--inactive {
+      background: rgba(211, 47, 47, 0.10);
+      color: #C62828;
+    }
+
+    .badge__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .badge--active .badge__dot  { background: #2E7D32; }
+    .badge--inactive .badge__dot { background: #C62828; }
+
+    /* ============================================================
+       PUBLISHER DETAILS SIDEBAR  (right panel, 302 px)
+    ============================================================ */
+    /* aside-column — now in normal document flow inside .page-body grid */
+    .aside-column .pub-detail {
+      position: sticky;
+      top: var(--space-3);
+    }
+
+    /* ── Container ── */
+    .pub-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1-5);
+    }
+
+    /* ── Section (group of fields) ── */
+    .pub-detail__section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    /* ── Heading row (title + edit icon) ── */
+    .pub-detail__heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pub-detail__heading {
+      font-size: var(--type-card-title-size);      /* 20px */
+      font-weight: var(--type-card-title-weight);  /* 500  */
+      line-height: var(--type-card-title-leading); /* 1.6  */
+      letter-spacing: var(--type-card-title-tracking); /* 0.15px */
+      color: var(--text-primary);
+    }
+
+    .pub-detail__edit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 5px;
+      border: none;
+      background: none;
+      border-radius: 50%;
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.56);
+      flex-shrink: 0;
+    }
+
+    .pub-detail__edit-btn:hover { background: rgba(0, 0, 0, 0.04); }
+
+    .pub-detail__edit-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* ── Field (label + value pair) ── */
+    .pub-detail__field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pub-detail__label {
+      font-size: var(--font-size-md);           /* 16px */
+      font-weight: var(--font-weight-bold);     /* 700  */
+      line-height: var(--line-height-body);     /* 1.5  */
+      letter-spacing: var(--letter-spacing-sm); /* 0.15px */
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .pub-detail__value {
+      font-size: var(--font-size-md);           /* 16px */
+      font-weight: var(--font-weight-regular);  /* 400  */
+      line-height: var(--line-height-body);     /* 1.5  */
+      letter-spacing: var(--letter-spacing-sm); /* 0.15px */
+      color: var(--text-primary);
+    }
+
+    .pub-detail__value--link {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .pub-detail__value--link:hover { text-decoration: underline; }
+
+    /* ── Divider ── */
+    .pub-detail__divider {
+      height: 1px;
+      background: var(--border);
+      border: none;
+      margin: var(--space-0-5) 0;
+    }
+
+    /* ── Source logos row ── */
+    .pub-detail__logos {
+      display: flex;
+      gap: var(--space-0-5);
+      align-items: center;
+      padding: var(--space-0-5) 0;
+    }
+
+    .pub-detail__logo {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── "Show more" text button ── */
+    .pub-detail__show-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-0-5) var(--space-1);
+      background: none;
+      border: none;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: var(--font-size-sm);             /* 13px */
+      font-weight: var(--font-weight-medium);     /* 500  */
+      letter-spacing: var(--letter-spacing-btn-sm); /* 0.46px */
+      text-transform: uppercase;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .pub-detail__show-more:hover { background: var(--primary-hover); }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       TOP HEADER BAR
+  ══════════════════════════════════════ -->
+  <header class="app-header" role="banner">
+    <a href="#" class="app-header__logo" aria-label="Oomnitza home">
+      <!-- Oomnitza wordmark (white on black) -->
+     <img decoding="async" width="200px" height="100%" fetchpriority="high" class="wp-image-1368 avia-img-lazy-loading-not-1368 avia_image" src="https://www.synventures.com/wp-content/uploads/SYN-Ventures-Portfolio-Companies-Oomnitza-1.png" alt="Oomnitza logo" title="SYN-Ventures-Portfolio-Companies-Oomnitza" srcset="https://www.synventures.com/wp-content/uploads/SYN-Ventures-Portfolio-Companies-Oomnitza-1.png 450w, https://www.synventures.com/wp-content/uploads/SYN-Ventures-Portfolio-Companies-Oomnitza-1-300x100.png 300w" sizes="(max-width: 450px) 100vw, 450px">
+    </a>
+
+    <div class="app-header__right">
+      <span class="app-header__greeting">Good morning, John Smith</span>
+      <div class="app-header__divider" aria-hidden="true"></div>
+      <!-- Notifications -->
+      <button class="app-header__icon-btn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </button>
+      <!-- Logout -->
+      <button class="app-header__icon-btn" aria-label="Log out">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+      </button>
+      <!-- Help -->
+      <button class="app-header__icon-btn" aria-label="Help">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+      </button>
+      <!-- Account -->
+      <button class="app-header__icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       SUB-NAVIGATION BAR
+  ══════════════════════════════════════ -->
+  <nav class="sub-nav" aria-label="Main navigation">
+    <a class="sub-nav__link" href="#">Home</a>
+    <a class="sub-nav__link" href="#">Manage</a>
+    <a class="sub-nav__link sub-nav__link--active" href="#" aria-current="page">Publishers</a>
+    <a class="sub-nav__link" href="#">Devices</a>
+    <a class="sub-nav__link" href="#">Users</a>
+    <a class="sub-nav__link" href="#">Reports</a>
+    <a class="sub-nav__link" href="#">Admin</a>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       LEFT DRAWER
+  ══════════════════════════════════════ -->
+  <nav class="app-drawer" aria-label="Side navigation">
+    <div class="drawer__spacer" aria-hidden="true"></div>
+
+    <a class="drawer__item" href="#">
+      <span class="drawer__item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </span>
+      <span class="drawer__item__text">Home</span>
+    </a>
+
+    <a class="drawer__item drawer__item--active" href="#" aria-current="page">
+      <span class="drawer__item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+      </span>
+      <span class="drawer__item__text">Publishers</span>
+    </a>
+
+    <a class="drawer__item" href="#">
+      <span class="drawer__item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+      </span>
+      <span class="drawer__item__text">Applications</span>
+    </a>
+
+    <a class="drawer__item" href="#">
+      <span class="drawer__item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      </span>
+      <span class="drawer__item__text">Lists</span>
+    </a>
+
+    <a class="drawer__item" href="#">
+      <span class="drawer__item__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      </span>
+      <span class="drawer__item__text">Device Hub</span>
+    </a>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="main-content" id="main-content">
+
+    <!-- ── Page Header ── -->
+    <div class="page-header">
+
+      <!-- Row 1: breadcrumbs (left) + Software v2 switch (right) -->
+      <div class="page-header__top-row">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a class="breadcrumbs__link" href="#">Publishers</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span class="breadcrumbs__current" aria-current="page">Microsoft</span>
+        </nav>
+        <div class="page-header__switch-row">
+          <label class="mui-switch" aria-label="Toggle Software V2">
+            <input type="checkbox" checked>
+            <span class="mui-switch__track"></span>
+            <span class="mui-switch__knob"></span>
+          </label>
+          <span class="mui-switch__label">Software v2</span>
+        </div>
+      </div>
+
+      <!-- Row 2: publisher logo + name (left) + action buttons (right) -->
+      <div class="publisher-row">
+        <div class="publisher-logo" aria-hidden="true">
+          <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+            <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+            <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+            <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+          </svg>
+        </div>
+        <h1 class="publisher-name">Microsoft</h1>
+        <div class="page-header__actions">
+          <button class="btn-primary" aria-label="Add">
+            ADD
+            <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:currentColor;margin-left:2px;"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <button class="btn-icon" aria-label="More options">
+            <svg viewBox="0 0 24 24"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  <div class="page-body">
+    <section class="main-column">
+
+    <!-- ── Tabs ── -->
+    <div class="tabs" role="tablist" aria-label="Publisher views">
+      <button class="tab tab--active" role="tab" aria-selected="true" aria-controls="panel-overview">Overview</button>
+      <button class="tab" role="tab" aria-selected="false">Users</button>
+      <button class="tab" role="tab" aria-selected="false">Assignments</button>
+    </div>
+
+    <!-- ── Stat Cards Row ── -->
+    <div class="stat-row" role="region" aria-label="License statistics">
+
+      <!-- Donut / Utilization Card -->
+      <div class="mui-card donut-card">
+        <div class="mui-card__header">
+          <span class="mui-card__title">Utilization health</span>
+        </div>
+        <div id="donutChart"></div>
+      </div>
+
+      <!-- User Access Check Card -->
+      <div class="mui-card access-card" role="region" aria-label="User access check">
+        <div class="mui-card__header">
+          <div class="mui-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          </div>
+          <span class="mui-card__title">User access check</span>
+          <nav class="stepper" aria-label="Step navigation">
+            <button class="stepper__btn stepper__btn--disabled" aria-label="Back" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              Back
+            </button>
+            <span class="stepper__count" aria-label="Step 1 of 5">1/5</span>
+            <button class="stepper__btn stepper__btn--active" aria-label="Next">
+              Next
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </nav>
+        </div>
+        <div class="mui-card__content">
+          <p class="mui-card__overline">Unrecognized users</p>
+          <p class="mui-card__number" aria-label="1,426 unrecognized users">1,426</p>
+          <p class="mui-card__subtitle">Unknown identities found</p>
+        </div>
+        <div class="mui-card__actions">
+          <button class="mui-card__action-btn">Review Users</button>
+        </div>
+      </div>
+
+    </div><!-- /stat-row -->
+
+    <!-- ── Software Versions Card ── -->
+    <div class="mui-card" role="region" aria-label="Total software versions">
+      <div class="mui-card__header">
+        <span class="mui-card__title">Total software versions</span>
+      </div>
+      <div class="mui-card__content">
+        <p class="mui-card__number" aria-label="76 software versions">76</p>
+        <div id="swVersionsChart" aria-label="Software version distribution bar chart"></div>
+      </div>
+    </div>
+
+    <!-- ── Bar Chart Card ── -->
+    <div class="chart-card" role="region" aria-label="Users breakdown">
+      <div class="chart-card__header">
+        <span class="chart-card__title">Users breakdown</span>
+        <div class="chart-card__controls">
+          <!-- Active filter chip -->
+          <span class="chip">
+            Office 365
+            <span class="chip__delete" aria-label="Remove Office 365 filter" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </span>
+          </span>
+          <!-- MUI Select: Filter applications -->
+          <div class="mui-select" id="appFilterSelect">
+            <div class="mui-select__control" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Filter applications" tabindex="0">
+              <span class="mui-select__value">Applications</span>
+              <svg class="mui-select__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <ul class="mui-select__menu" role="listbox" aria-label="Filter applications">
+              <li class="mui-select__option" role="option" aria-selected="true"  data-value="all">Applications</li>
+              <li class="mui-select__option" role="option" aria-selected="false" data-value="nodata">No data</li>
+              <li class="mui-select__option" role="option" aria-selected="false" data-value="office365">User status</li>
+              <li class="mui-select__option" role="option" aria-selected="false" data-value="salesforce">Cost center</li>
+              <li class="mui-select__option" role="option" aria-selected="false" data-value="zoom">Department</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div id="barChart" aria-label="Stacked bar chart of active and inactive users per application"></div>
+    </div>
+
+    <!-- ── Stacked Line Chart Card ── -->
+    <div class="chart-card" role="region" aria-label="Stacked line chart">
+      <div class="chart-card__header">
+        <span class="chart-card__title">Total spend</span>
+      </div>
+      <div id="stackedLineChart" aria-label="Stacked line chart of email, ads, and search engine data"></div>
+    </div>
+
+    <!-- ── AG Grid Data Table ── -->
+    <div class="grid-card" role="region" aria-label="Application data table">
+      <div class="grid-card__header">
+        <span class="grid-card__title">Applications</span>
+        <div class="grid-card__filters">
+          <div class="grid-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="search" placeholder="Search applications…" aria-label="Search applications">
+          </div>
+          <button class="btn-icon" aria-label="Column visibility" title="Columns">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+          </button>
+          <button class="btn-icon" aria-label="Export" title="Export">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="appGrid" class="ag-theme-material"></div>
+
+      <div class="grid-footer" aria-label="Pagination">
+        <span>1–7 of 24</span>
+        <button class="grid-footer__btn" aria-label="First page">
+          <svg viewBox="0 0 24 24"><path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg>
+        </button>
+        <button class="grid-footer__btn" aria-label="Previous page">
+          <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+        <button class="grid-footer__btn" aria-label="Next page">
+          <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+        <button class="grid-footer__btn" aria-label="Last page">
+          <svg viewBox="0 0 24 24"><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    </section><!-- /main-column -->
+
+    <aside class="aside-column" aria-label="Publisher details">
+    <div class="pub-detail">
+
+      <!-- ── Section 1: Publisher info ── -->
+      <section class="pub-detail__section">
+        <div class="pub-detail__heading-row">
+          <span class="pub-detail__heading">Publisher details</span>
+          <button class="pub-detail__edit-btn" aria-label="Edit publisher details">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Website</span>
+          <a class="pub-detail__value pub-detail__value--link" href="https://www.microsoft.com" target="_blank" rel="noopener">www.microsoft.com</a>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Support email</span>
+          <a class="pub-detail__value pub-detail__value--link" href="mailto:name.last@microsoft.com">name.last@microsoft.com</a>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Last activity threshold</span>
+          <span class="pub-detail__value">90 days</span>
+        </div>
+      </section>
+
+      <hr class="pub-detail__divider" aria-hidden="true">
+
+      <!-- ── Section 2: Metadata ── -->
+      <section class="pub-detail__section">
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Created</span>
+          <span class="pub-detail__value">Tue 12 Oct, 2025</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Created by</span>
+          <span class="pub-detail__value">Rickey Romaguera</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Last updated</span>
+          <span class="pub-detail__value">Thu May 09, 2025</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Last updated by</span>
+          <span class="pub-detail__value">Rickey Romaguera</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Sources</span>
+          <div class="pub-detail__logos" aria-label="Identity sources">
+            <img class="pub-detail__logo" src="https://www.figma.com/api/mcp/asset/b202f93d-2d3b-4bb3-b371-98c07c0b1baa" alt="Microsoft Entra">
+            <img class="pub-detail__logo" src="https://www.figma.com/api/mcp/asset/0c2f5add-0cfb-4972-839e-4f8e5385d574" alt="Google">
+            <img class="pub-detail__logo" src="https://www.figma.com/api/mcp/asset/1b4ede5c-1f1c-444d-bc8b-59342249b2a3" alt="Okta">
+          </div>
+        </div>
+      </section>
+
+      <hr class="pub-detail__divider" aria-hidden="true">
+
+      <!-- ── Section 3: Stats ── -->
+      <section class="pub-detail__section">
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Applications</span>
+          <a class="pub-detail__value pub-detail__value--link" href="#">16</a>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Total annual spend</span>
+          <span class="pub-detail__value">$2.5M</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">License purchased</span>
+          <span class="pub-detail__value">3,112</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Publisher avg. unit cost</span>
+          <span class="pub-detail__value">$350</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Discovered users</span>
+          <span class="pub-detail__value">58,076</span>
+        </div>
+
+        <div class="pub-detail__field">
+          <span class="pub-detail__label">Asset installations</span>
+          <span class="pub-detail__value">10,798</span>
+        </div>
+
+        <button class="pub-detail__show-more">Show more</button>
+
+      </section>
+    </div>
+    </aside><!-- /aside-column -->
+
+  </div><!-- /page-body -->
+
+  </main><!-- /main-content -->
+
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // CSS Token Reader
+    // ─────────────────────────────────────────────────────────────
+    const root  = getComputedStyle(document.documentElement);
+    const token = n => root.getPropertyValue(n).trim();
+
+    // ─────────────────────────────────────────────────────────────
+    // 1. Utilization Health — donut chart
+    // ─────────────────────────────────────────────────────────────
+    const donutEl = document.getElementById('donutChart');
+    const donutChart = echarts.init(donutEl, null, { renderer: 'svg' });
+
+    const utilC = {
+      active:      token('--chart-series-1'),  // #4254FB Indigo Blue
+      inactive:    '#90A4AE',  // #FA4F58 Coral Red
+      centerTotal: token('--chart-center'),
+      centerLabel: token('--chart-sub'),
+      label:       token('--chart-label'),
+    };
+
+    const activeUsers   = 10234;
+    const inactiveUsers = 4272;
+    const totalUsers    = activeUsers + inactiveUsers;
+
+    donutChart.setOption({
+      color: [utilC.active, utilC.inactive],
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: {
+        orient: 'vertical',
+        right: '8%',
+        top: 'middle',
+        icon: 'circle',
+        itemWidth: 12,
+        itemHeight: 12,
+        itemGap: 14,
+        textStyle: { color: utilC.label, fontSize: 13 },
+        data: ['Active users', 'Inactive users']
+      },
+      graphic: [{
+        type: 'group',
+        left: '28%',
+        top: 'middle',
+        children: [
+          {
+            type: 'text', z: 100, left: 'center', top: -20,
+            style: {
+              text: totalUsers.toLocaleString(),
+              fontSize: 28, fontWeight: 'bold',
+              fill: utilC.centerTotal, textAlign: 'center'
+            }
+          },
+          {
+            type: 'text', z: 100, left: 'center', top: 18,
+            style: {
+              text: 'Users',
+              fontSize: 13, fill: utilC.centerLabel, textAlign: 'center'
+            }
+          }
+        ]
+      }],
+      series: [{
+        name: 'Utilization',
+        type: 'pie',
+        radius: ['48%', '72%'],
+        center: ['38%', '50%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderColor: '#fff', borderWidth: 2 },
+        label: { show: false },
+        labelLine: { show: false },
+        emphasis: {
+          itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,0.15)' }
+        },
+        data: [
+          { value: activeUsers,   name: 'Active users' },
+          { value: inactiveUsers, name: 'Inactive users' }
+        ]
+      }]
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // 2. Users Breakdown — stacked bar chart
+    // ─────────────────────────────────────────────────────────────
+    const barEl = document.getElementById('barChart');
+    const barChart = echarts.init(barEl, null, { renderer: 'svg' });
+
+    const chartC = {
+      active:   token('--chart-series-1'),  // #4254FB Indigo Blue
+      inactive: '#90A4AE',  // #FFB422 Amber
+      label:    token('--chart-label'),
+      axis:     token('--chart-axis'),
+      grid:     token('--chart-grid'),
+    };
+
+    barChart.setOption({
+      grid: { left: 60, right: 20, top: 20, bottom: 70 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: {
+        bottom: 0, icon: 'rect',
+        itemWidth: 14, itemHeight: 14,
+        textStyle: { fontSize: 13, color: chartC.label },
+        data: ['Active users', 'Inactive users']
+      },
+      xAxis: {
+        type: 'category',
+        data: ['Office 365', 'Adobe CC', 'Salesforce', 'Slack', 'Zoom', 'OneDrive', 'Excel', 'Photoshop', 'Other'],
+        axisLine: { lineStyle: { color: chartC.axis } },
+        axisTick: { show: false },
+        axisLabel: { color: chartC.label, fontSize: 12 }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'User count',
+        nameLocation: 'middle',
+        nameGap: 45,
+        nameTextStyle: { color: chartC.label, fontSize: 13 },
+        min: 0, max: 160, interval: 30,
+        splitLine: { lineStyle: { color: chartC.grid } },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: chartC.label, fontSize: 12 }
+      },
+      series: [
+        {
+          name: 'Active users',
+          type: 'bar', stack: 'total', barWidth: '55%',
+          itemStyle: { color: chartC.active, borderRadius: [0, 0, 0, 0] },
+          data: [115, 95, 87, 100, 122, 92, 105, 122, 30]
+        },
+        {
+          name: 'Inactive users',
+          type: 'bar', stack: 'total',
+          itemStyle: { color: chartC.inactive, borderRadius: [4, 4, 0, 0] },
+          data: [15, 5, 7, 22, 10, 20, 0, 23, 2]
+        }
+      ]
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // ─────────────────────────────────────────────────────────────
+    // 3. AG Grid — Application data table
+    // ─────────────────────────────────────────────────────────────
+    const rowData = [
+      { app: 'Office 365',  vendor: 'Microsoft', users: 130, active: 115, inactive: 15, cost: '$15,080', status: 'Active' },
+      { app: 'Adobe CC',    vendor: 'Adobe',     users: 100, active: 95,  inactive: 5,  cost: '$9,500',  status: 'Active' },
+      { app: 'Salesforce',  vendor: 'Salesforce',users: 94,  active: 87,  inactive: 7,  cost: '$22,560', status: 'Active' },
+      { app: 'Slack',       vendor: 'Slack',     users: 122, active: 100, inactive: 22, cost: '$8,540',  status: 'Active' },
+      { app: 'Zoom',        vendor: 'Zoom',      users: 132, active: 122, inactive: 10, cost: '$3,960',  status: 'Active' },
+      { app: 'OneDrive',    vendor: 'Microsoft', users: 112, active: 92,  inactive: 20, cost: '$5,600',  status: 'Inactive' },
+      { app: 'Excel',       vendor: 'Microsoft', users: 105, active: 105, inactive: 0,  cost: '$7,350',  status: 'Active' },
+      { app: 'Photoshop',   vendor: 'Adobe',     users: 145, active: 122, inactive: 23, cost: '$18,560', status: 'Active' },
+      { app: 'Other',       vendor: '–',         users: 32,  active: 30,  inactive: 2,  cost: '$1,280',  status: 'Inactive' },
+    ];
+
+    const statusRenderer = params => {
+      const val = params.value;
+      const cls = val === 'Active' ? 'badge badge--active' : 'badge badge--inactive';
+      return `<span class="${cls}"><span class="badge__dot"></span>${val}</span>`;
+    };
+
+    const colDefs = [
+      { field: 'app',      headerName: 'Application',   flex: 2, sortable: true, filter: true },
+      { field: 'vendor',   headerName: 'Vendor',         flex: 1.5, sortable: true, filter: true },
+      { field: 'users',    headerName: 'Total Users',    flex: 1, sortable: true, type: 'numericColumn' },
+      { field: 'active',   headerName: 'Active',         flex: 1, sortable: true, type: 'numericColumn' },
+      { field: 'inactive', headerName: 'Inactive',       flex: 1, sortable: true, type: 'numericColumn' },
+      { field: 'cost',     headerName: 'Annual Cost',    flex: 1.2, sortable: true },
+      {
+        field: 'status', headerName: 'Status', flex: 1.2,
+        sortable: true, filter: true,
+        cellRenderer: statusRenderer,
+        cellStyle: { display: 'flex', alignItems: 'center' }
+      },
+    ];
+
+    // AG Grid 31 uses globalThis.agGrid or window.agGrid
+    const gridOptions = {
+      columnDefs: colDefs,
+      rowData: rowData,
+      defaultColDef: {
+        resizable: true,
+      },
+      rowHeight: 52,
+      headerHeight: 52,
+      suppressCellFocus: true,
+    };
+
+    const gridDiv = document.getElementById('appGrid');
+
+    // AG Grid v31 API
+    if (window.agGrid) {
+      agGrid.createGrid(gridDiv, gridOptions);
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Search filter
+    // ─────────────────────────────────────────────────────────────
+    const searchInput = document.querySelector('.grid-search input');
+    if (searchInput && window.agGrid) {
+      let gridApi;
+      // re-init to capture api
+      const go2 = {
+        ...gridOptions,
+        onGridReady: params => { gridApi = params.api; }
+      };
+      // clear first
+      gridDiv.innerHTML = '';
+      agGrid.createGrid(gridDiv, go2);
+
+      searchInput.addEventListener('input', e => {
+        if (gridApi) gridApi.setGridOption('quickFilterText', e.target.value);
+      });
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // 3. Stacked Line Chart
+    // ─────────────────────────────────────────────────────────────
+    const stackedLineEl = document.getElementById('stackedLineChart');
+    const stackedLineChart = echarts.init(stackedLineEl, null, { renderer: 'svg' });
+
+    const lineC = {
+      label: token('--chart-label'),
+      axis:  token('--chart-axis'),
+      grid:  token('--chart-grid'),
+      font:  token('--font'),
+    };
+
+    // 5-series palette — RainbowSurge, sourced from --chart-series-* tokens
+    const linePalette = [
+      token('--chart-series-1'),  // #4254FB  Indigo Blue
+      token('--chart-series-2'),  // #FFB422  Amber
+      token('--chart-series-3'),  // #FA4F58  Coral Red
+      token('--chart-series-4'),  // #0DBEFF  Cyan
+      token('--chart-series-5'),  // #22BF75  Green
+    ];
+
+    stackedLineChart.setOption({
+      color: linePalette,
+      tooltip: {
+        trigger: 'axis',
+        textStyle: { fontFamily: lineC.font, fontSize: 12 },
+      },
+      legend: {
+        data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine'],
+        bottom: 0,
+        textStyle: { color: lineC.label, fontFamily: lineC.font, fontSize: 13 },
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: 56,
+        containLabel: true,
+      },
+      toolbox: {
+      
+        feature: { saveAsImage: {} },
+        right: 0, top: 0,
+        iconStyle: { borderColor: lineC.label },
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        axisLine:  { lineStyle: { color: lineC.axis } },
+        axisLabel: { color: lineC.label, fontFamily: lineC.font, fontSize: 13 },
+        splitLine: { show: false },
+      },
+      yAxis: {
+        type: 'value',
+        axisLine:  { show: false },
+        axisLabel: { color: lineC.label, fontFamily: lineC.font, fontSize: 13 },
+        splitLine: { lineStyle: { color: lineC.grid } },
+      },
+      series: [
+        { name: 'Email',         type: 'line', stack: 'Total', data: [120, 132, 101, 134,  90, 230, 210] },
+        { name: 'Union Ads',     type: 'line', stack: 'Total', lineStyle: { width: 2 }, data: [220, 182, 191, 234, 290, 330, 310] },
+        { name: 'Video Ads',     type: 'line', stack: 'Total', data: [150, 232, 201, 154, 190, 330, 410] },
+        { name: 'Direct',        type: 'line', stack: 'Total', data: [320, 332, 301, 334, 390, 330, 320] },
+        { name: 'Search Engine', type: 'line', stack: 'Total', data: [820, 932, 901, 934, 1290, 1330, 1320] },
+      ],
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // 4. Software Versions — horizontal stacked bar
+    // ─────────────────────────────────────────────────────────────
+    const swVersionsEl = document.getElementById('swVersionsChart');
+    const swVersionsChart = echarts.init(swVersionsEl, null, { renderer: 'svg' });
+
+    // Colours — RainbowSurge, sourced from --chart-series-* tokens
+    const swPalette = [
+      token('--chart-series-1'),  // #4254FB  Indigo Blue    — V3.9
+      token('--chart-series-2'),  // #FFB422  Amber          — V3.6
+      token('--chart-series-3'),  // #FA4F58  Coral Red      — V4.0
+      token('--chart-series-5'),  // #22BF75  Green          — V3.2
+      token('--chart-series-4'),  // #0DBEFF  Cyan           — Other
+    ];
+
+    swVersionsChart.setOption({
+      color: swPalette,
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        textStyle: { fontFamily: token('--font'), fontSize: 12 },
+        formatter: params => params.map(p => `${p.marker}${p.seriesName}: ${p.value}%`).join('<br/>'),
+      },
+      legend: {
+        bottom: 0,
+        icon: 'rect',
+        itemWidth: 14, itemHeight: 14,
+        itemGap: 20,
+        textStyle: { color: token('--chart-label'), fontFamily: token('--font'), fontSize: 13 },
+        data: ['V3.9 (45%)', 'V3.6 (21%)', 'V4.0 (10%)', 'V3.2 (10%)', 'Other'],
+      },
+      grid: { top: 4, bottom: 52, left: 0, right: 0, containLabel: false },
+      xAxis: { type: 'value', show: false, max: 100 },
+      yAxis: { type: 'category', show: false, data: ['versions'] },
+      series: [
+        { name: 'V3.9 (45%)', type: 'bar', stack: 'total', barWidth: 28, data: [45] },
+        { name: 'V3.6 (21%)', type: 'bar', stack: 'total', data: [21] },
+        { name: 'V4.0 (10%)', type: 'bar', stack: 'total', data: [10] },
+        { name: 'V3.2 (10%)', type: 'bar', stack: 'total', data: [10] },
+        { name: 'Other',      type: 'bar', stack: 'total', data: [14],
+          itemStyle: { borderRadius: [0, 4, 4, 0] } },
+      ],
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // Responsive resize
+    // ─────────────────────────────────────────────────────────────
+    window.addEventListener('resize', () => {
+      donutChart.resize();
+      barChart.resize();
+      stackedLineChart.resize();
+      swVersionsChart.resize();
+    });
+
+    // ─────────────────────────────────────────────────────────────
+    // Tab switching
+    // ─────────────────────────────────────────────────────────────
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => {
+          t.classList.remove('tab--active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('tab--active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    /* ── MUI Select dropdown ────────────────────────────────────── */
+    document.querySelectorAll('.mui-select').forEach(select => {
+      const control = select.querySelector('.mui-select__control');
+      const menu    = select.querySelector('.mui-select__menu');
+      const valueEl = select.querySelector('.mui-select__value');
+
+      function openMenu() {
+        select.classList.add('mui-select--open');
+        control.setAttribute('aria-expanded', 'true');
+      }
+      function closeMenu() {
+        select.classList.remove('mui-select--open');
+        control.setAttribute('aria-expanded', 'false');
+      }
+
+      control.addEventListener('click', e => {
+        e.stopPropagation();
+        select.classList.contains('mui-select--open') ? closeMenu() : openMenu();
+      });
+
+      control.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMenu(); }
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      menu.addEventListener('click', e => {
+        const option = e.target.closest('.mui-select__option');
+        if (!option) return;
+        menu.querySelectorAll('.mui-select__option')
+            .forEach(o => o.setAttribute('aria-selected', 'false'));
+        option.setAttribute('aria-selected', 'true');
+        valueEl.textContent = option.textContent;
+        closeMenu();
+        control.focus();
+      });
+
+      // Close when clicking outside
+      document.addEventListener('click', e => {
+        if (!select.contains(e.target)) closeMenu();
+      });
+    });
+
+    // ── appFilterSelect → bar chart ──────────────────────────────
+    const barChartViews = {
+      // Default: individual applications
+      all: {
+        xData:    ['Office 365', 'Adobe CC', 'Salesforce', 'Slack', 'Zoom', 'OneDrive', 'Excel', 'Photoshop', 'Other'],
+        active:   [115, 95, 87, 100, 122, 92, 105, 122, 30],
+        inactive: [ 15,  5,  7,  22,  10, 20,   0,  23,  2],
+        yMax: 160, yInterval: 30,
+      },
+      // Cost center grouping
+      salesforce: {
+        xData:    ['Engineering', 'Sales', 'Marketing', 'HR', 'Finance', 'Operations'],
+        active:   [180, 140, 110, 60, 90, 130],
+        inactive: [ 20,  10,  15,  5,  8,  12],
+        yMax: 220, yInterval: 55,
+      },
+    };
+
+    document.querySelector('#appFilterSelect .mui-select__menu')
+      .addEventListener('click', e => {
+        const opt = e.target.closest('.mui-select__option');
+        if (!opt) return;
+
+        // No-data state: clear series and show centred placeholder title
+        if (opt.dataset.value === 'nodata') {
+          barChart.setOption({
+            title: {
+              show: true,
+              text: 'No Data',
+              left: 'center',
+              top: 'center',
+              textStyle: { color: '#bcbcbc', fontSize: 16, fontWeight: 'normal',
+                           fontFamily: token('--font') },
+            },
+            xAxis:  { data: [] },
+            yAxis:  { max: 160, interval: 30 },
+            series: [
+              { name: 'Active users',   data: [] },
+              { name: 'Inactive users', data: [] },
+            ],
+          });
+          return;
+        }
+
+        const view = barChartViews[opt.dataset.value];
+        if (!view) return;
+
+        // Real data view: hide placeholder title and load series
+        barChart.setOption({
+          title: { show: false },
+          xAxis:  { data: view.xData },
+          yAxis:  { max: view.yMax, interval: view.yInterval },
+          series: [
+            { name: 'Active users',   data: view.active },
+            { name: 'Inactive users', data: view.inactive },
+          ],
+        });
+      });
+  </script>
+
+</body>
+</html>
